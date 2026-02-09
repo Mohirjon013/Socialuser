@@ -10,29 +10,51 @@
         }
     </style>
 </head>
-<body class="bg-gray-200">
-    <div class="p-4 pl-5 bg-indigo-500 flex items-center gap-3">
+<body class="bg-gray-200 overflow-y-hidden">
+    <div class="p-4 pl-5 bg-indigo-500 flex items-center gap-3 ">
         <div class="rounded-full p-2 bg-white">
             <img src="./image/people-icons.svg" alt="people-icons" width="45" height="45">
         </div>
         <h1 class="font-black text-[35px] text-white">Social User</h1>
     </div>
-    <div class="w-[90%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6">
-        <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
-            <div class="rounded-full p-2 bg-white">
-                <img src="./image/person-icon.svg" alt="person-icons" width="45" height="45">
+    
+    
+    <div class="overflow-y-hidden">
+        <div class="w-[70%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
+            <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
+                <div class="rounded-full p-2 bg-white">
+                    <img src="./image/person-icon.svg" alt="person-icons" width="45" height="45">
+                </div>
+                <h1 class="font-black text-[25px] font-serif">Social User</h1>
             </div>
-            <h1 class="font-black text-[25px] font-serif">Social User</h1>
+            
+            <ul class="user-list h-[50vh] overflow-y-auto space-y-3 pb-3"></ul>
+            
         </div>
-        <ul class="py-6">
-            <li>
-                <p> <strong>id</strong>: 1 </p>
-                <p> <strong>name</strong>: Leanne Graham </p>
-                <p> <strong>username</strong>: Bret </p>
-                <p> <strong>email</strong>: 1 </p>
-
-            </li>
-        </ul>
+        <div class="flex items-center justify-between">
+            <div class="w-[43%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
+                <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
+                    <div class="rounded-full p-2 bg-white">
+                        <img src="./image/person-icon.svg" alt="person-icons" width="45" height="45">
+                    </div>
+                    <h1 class="font-black text-[25px] font-serif">Social Post</h1>
+                </div>
+                
+                <ul class="user-post h-[43vh] overflow-y-auto space-y-2"></ul>
+                
+            </div>
+            <div class="w-[43%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
+                <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
+                    <div class="rounded-full p-2 bg-white">
+                        <img src="./image/person-icon.svg" alt="person-icons" width="45" height="45">
+                    </div>
+                    <h1 class="font-black text-[25px] font-serif">Social Album</h1>
+                </div>
+                
+                <ul class="user-album h-[42vh] overflow-y-auto space-y-3"></ul>
+                
+            </div>
+        </div>
     </div>
     
     <script src="./js/main.js"></script>
