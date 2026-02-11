@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Social User</title>
+    <link rel="stylesheet" href="./css/main.css">
     <style type="text/tailwindcss">
         @theme {
             --color-clifford: #da373d;
         }
     </style>
 </head>
-<body class="bg-gray-200 overflow-y-hidden">
+<body class="bg-gray-200">
     <div class="p-4 pl-5 bg-indigo-500 flex items-center gap-3 ">
         <div class="rounded-full p-2 bg-white">
             <img src="./image/people-icons.svg" alt="people-icons" width="45" height="45">
@@ -28,9 +29,10 @@
                 <h1 class="font-black text-[25px] font-serif">Social User</h1>
             </div>
             
-            <ul class="user-list h-[50vh] overflow-y-auto space-y-3 pb-3"></ul>
+            <ul class="user-list h-[45vh] overflow-y-auto pb-6"></ul>
             
         </div>
+        
         <div class="flex items-center justify-between">
             <div class="w-[43%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
                 <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
@@ -40,9 +42,18 @@
                     <h1 class="font-black text-[25px] font-serif">Social Post</h1>
                 </div>
                 
-                <ul class="user-post h-[43vh] overflow-y-auto space-y-2"></ul>
+                <ul class="user-post h-[300px] overflow-y-auto pb-3">
+                    <li class="select-item-post text-center mt-17">
+                        <div class="w-[85px] h-[85px] mx-auto mb-2 flex items-center justify-center bg-gray-200 rounded-full">
+                            <img class="" src="./image/select-post.svg" alt="select-post" width="60" height="60">
+                        </div>
+                        <h3 class="font-semibold text-[25px] text-gray-400">Select a post</h3>
+                        <p class=" text-[20px] text-gray-400">Click on a post to view their posts</p>
+                    </li>
+                </ul>
                 
             </div>
+            
             <div class="w-[43%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
                 <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
                     <div class="rounded-full p-2 bg-white">
@@ -51,8 +62,56 @@
                     <h1 class="font-black text-[25px] font-serif">Social Album</h1>
                 </div>
                 
-                <ul class="user-album h-[42vh] overflow-y-auto space-y-3"></ul>
+                <ul class="user-album h-[300px] overflow-y-auto pb-3">
+                    <li class="select-item-album text-center mt-17">
+                        <div class="w-[85px] h-[85px] mx-auto mb-2 flex items-center justify-center bg-gray-200 rounded-full">
+                            <img class="" src="./image/select-album.svg" alt="select-post" width="60" height="60">
+                        </div>
+                        <h3 class="font-semibold text-[25px] text-gray-400">Select an album</h3>
+                        <p class=" text-[20px] text-gray-400">Click on an album to view their albums</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="flex items-center justify-between mb-8">
+            <div class="w-[43%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
+                <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
+                    <div class="rounded-full p-2 bg-white">
+                        <img src="./image/person-icon.svg" alt="person-icons" width="45" height="45">
+                    </div>
+                    <h1 class="font-black text-[25px] font-serif">Social Comment</h1>
+                </div>
                 
+                <ul class="user-comment h-[295px] overflow-y-auto pb-3">
+                    <li class="select-item-comment text-center mt-17">
+                        <div class="w-[85px] h-[85px] mx-auto mb-2 flex items-center justify-center bg-gray-200 rounded-full">
+                            <img class="" src="./image/select-comment.svg" alt="select-comment" width="60" height="60">
+                        </div>
+                        <h3 class="font-semibold text-[25px] text-gray-400">Select a comment</h3>
+                        <p class=" text-[20px] text-gray-400">Click on a comment to view their comments</p>
+                    </li>
+                </ul>
+                
+            </div>
+            
+            <div class="w-[43%] mx-auto border border-gray-400 rounded-[25px] bg-white mt-6 shadow-[0_2px_5px_2px_rgba(0,0,0,0.25)]">
+                <div class="p-3 flex items-center gap-2 border-b-[1px] border-b-gray-400">
+                    <div class="rounded-full p-2 bg-white">
+                        <img src="./image/person-icon.svg" alt="person-icons" width="45" height="45">
+                    </div>
+                    <h1 class="font-black text-[25px] font-serif">Social Photos</h1>
+                </div>
+                
+                <ul class="user-photos h-[295px] overflow-y-auto pb-3">
+                    <li class="select-item-photos text-center mt-17">
+                        <div class="w-[85px] h-[85px] mx-auto mb-2 flex items-center justify-center bg-gray-200 rounded-full">
+                            <img class="" src="./image/select-photos.svg" alt="select-photos" width="60" height="60">
+                        </div>
+                        <h3 class="font-semibold text-[25px] text-gray-400">Select a photo</h3>
+                        <p class=" text-[20px] text-gray-400">Click on a photo to view their photo</p>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
