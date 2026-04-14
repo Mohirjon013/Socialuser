@@ -2,7 +2,6 @@ body::-webkit-scrollbar {
   display: none !important;  
 }
 
-
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -13,8 +12,16 @@ body::-webkit-scrollbar {
   margin-top: 2px;
   margin-bottom: 15px;
 }
-
 ::-webkit-scrollbar-thumb {
   background: #679970;
   border-radius: 10px;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease;
 }

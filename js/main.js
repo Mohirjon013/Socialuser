@@ -1,14 +1,10 @@
-
-
-
-
-
-
 let elUserList = document.querySelector(".user-list")
 
-fetch("https://jsonplaceholder.typicode.com/users").then(res => res.json()).then(data => {
+fetch("https://jsonplaceholder.typicode.com/users").then(res => {
+    if(!res.ok) throw new Error("Request failed: " + res.status) 
+        return res.json()
+}).then(data => {
     renderUserList(data)
-    
 }).catch(error => {
     console.error('Error fetching users:', error);
     elUserList.innerHTML = `
@@ -20,13 +16,13 @@ fetch("https://jsonplaceholder.typicode.com/users").then(res => res.json()).then
 function renderUserList(arr){
     arr.forEach(item => {
         let elItem = document.createElement("li")
-        elItem.className = "px-4 flex items-center justify-between"
+        elItem.className = "px-4 flex fade-in items-center justify-between"
         
         elItem.innerHTML = `
             <div class="">
                 <div class="w-[43%] flex items-center">
                     <img src="./image/id-icon.svg" alt="id-img" width="500" height="500">
-                    <p class="text-[185px] mb-5"> </strong> ${item.id} </p>
+                    <p class="text-[185px] mb-5"> ${item.id} </p>
                 </div>
                 <div class="flex items-center gap-3">
                     <button onclick="handleSendPost(${item.id})" type="button" class="w-[200px] flex items-center gap-4 justify-center gap-1 bg-green-600 text-white text-[20px] p-1 rounded-[15px] border border-transparent hover:opacity-80 duration-400 cursor-pointer"> Post <img class="mt-2" src="./image/post-icon.svg" alt="post-icon" width="45" height="45"></button>
@@ -45,9 +41,7 @@ function renderUserList(arr){
         elUserList.append(elItem)
     });
 }
-// UserList end 
-
-
+// UserList end
 
 
 let elUserPost = document.querySelector(".user-post")
@@ -59,16 +53,25 @@ function handleSendPost(id){
             <img class="mx-auto" src="./image/loading.gif" alt="loading" width="180" height="180">
         </li>
     `
-    fetch(`https://jsonplaceholder.typicode.com/posts?userId=${id}`).then(res => res.json()).then(data => {
-        setTimeout(() => renderUserPost(data),600)
+    fetch(`https://jsonplaceholder.typicode.com/posts?userId=${id}`).then(res => {
+        if(!res.ok) throw new Error("Request failed: " + res.status)
+            return res.json()
+    }).then(data => {
+        renderUserPost(data)
+    }).catch(error => {
+        console.error('Error fetching posts:', error);
+        elUserPost.innerHTML = `
+        <li class="text-center p-4 font-bold text-[35px] text-red-600 mt-5">
+            <p>Failed to load posts. Please try again later.</p>
+        </li>
+    `;
     })
 }
-
 function renderUserPost(arr){
     elUserPost.innerHTML = ""
     arr.forEach(item => {
         let elItem = document.createElement("li")
-        elItem.className = "px-4 mt-3"
+        elItem.className = "px-4 mt-3 fade-in"
         
         elItem.innerHTML = `
             <div class="mx-3 p-3 bg-white shadow-lg border rounded-[20px]">
@@ -88,7 +91,6 @@ function renderUserPost(arr){
 // UserPost end 
 
 
-
 let elSelectItemAlbum = document.querySelector(".select-item-album")
 let elUserAlbum = document.querySelector(".user-album")
 function handleSendAlbum(id){
@@ -98,16 +100,25 @@ function handleSendAlbum(id){
             <img class="mx-auto" src="./image/loading.gif" alt="loading" width="180" height="180">
         </li>
     `
-    fetch(`https://jsonplaceholder.typicode.com/albums?userId=${id}`).then(res => res.json()).then(data => {
-        setTimeout(() => renderUserAlbum(data),600)
+    fetch(`https://jsonplaceholder.typicode.com/albums?userId=${id}`).then(res => {
+        if(!res.ok) throw new Error("Request failed: " + res.status)
+            return res.json()
+    }).then(data => {
+        renderUserAlbum(data)
+    }).catch(error => {
+        console.error('Error fetching albums:', error);
+        elUserAlbum.innerHTML = `
+        <li class="text-center p-4 font-bold text-[35px] text-red-600 mt-5">
+            <p>Failed to load albums. Please try again later.</p>
+        </li>
+    `;
     })
 }
-
 function renderUserAlbum(arr){
     elUserAlbum.innerHTML = ""
     arr.forEach(item => {
         let elItem = document.createElement("li")
-        elItem.className = "px-4 mt-3"
+        elItem.className = "px-4 mt-3 fade-in"
         
         elItem.innerHTML = `
             <div class="mx-3 p-3 bg-white shadow-lg border rounded-[20px]">
@@ -126,8 +137,6 @@ function renderUserAlbum(arr){
 // UserAlbum end 
 
 
-
-
 let elSelectItemComment = document.querySelector(".select-item-comment")
 let elUserComment = document.querySelector(".user-comment")
 function handleSendComment(id){
@@ -137,16 +146,25 @@ function handleSendComment(id){
             <img class="mx-auto" src="./image/loading.gif" alt="loading" width="180" height="180">
         </li>
     `
-    fetch(`https://jsonplaceholder.typicode.com/comments?postId=${id}`).then(res => res.json()).then(data => {
-        setTimeout(() => renderUserComment(data),600)
+    fetch(`https://jsonplaceholder.typicode.com/comments?postId=${id}`).then(res => {
+        if(!res.ok) throw new Error("Request failed: " + res.status)
+            return res.json()
+    }).then(data => {
+        renderUserComment(data)
+    }).catch(error => {
+        console.error('Error fetching comments:', error);
+        elUserComment.innerHTML = `
+        <li class="text-center p-4 font-bold text-[35px] text-red-600 mt-5">
+            <p>Failed to load comments. Please try again later.</p>
+        </li>
+    `;
     })
 }
-
 function renderUserComment(arr){
     elUserComment.innerHTML = ""
     arr.forEach(item => {
         let elItem = document.createElement("li")
-        elItem.className = "px-4 mt-3"
+        elItem.className = "px-4 mt-3 fade-in"
         
         elItem.innerHTML = `
             <div class="mx-3 p-3 bg-white shadow-lg border rounded-[20px]">
@@ -175,25 +193,37 @@ function handleSendPhotos(id){
             <img class="mx-auto" src="./image/loading.gif" alt="loading" width="180" height="180">
         </li>
     `
-    fetch(`https://jsonplaceholder.typicode.com/photos?albumId=${id}`).then(res => res.json()).then(data => {
-        setTimeout(() => renderUserPhotos(data),600)
+    fetch(`https://jsonplaceholder.typicode.com/photos?albumId=${id}`).then(res => {
+        if(!res.ok) throw new Error("Request failed: " + res.status)
+            return res.json()
+    }).then(data => {
+        renderUserPhotos(data)
+    }).catch(error => {
+        console.error('Error fetching photos:', error);
+        elUserPhotos.innerHTML = `
+        <li class="text-center p-4 font-bold text-[35px] text-red-600 mt-5">
+            <p>Failed to load photos. Please try again later.</p>
+        </li>
+    `;
     })
 }
-
 function renderUserPhotos(arr){
     elUserPhotos.innerHTML = ""
     arr.forEach(item => {
         let elItem = document.createElement("li")
-        elItem.className = "px-4 mt-3"
+        elItem.className = "px-4 mt-3 fade-in"
         
         elItem.innerHTML = `
             <div class="mx-3 p-3 bg-white shadow-lg border rounded-[20px]">
                 <div class="w-full rounded-lg overflow-hidden">
                     <p class="text-[20px] bg-slate-300 px-2"> <strong class="text-gray-600 text-[25px] inline">AlbumId:</strong> ${item.albumId} </p>
+
                     <p class="text-[20px] px-2"> <strong class="text-gray-600 text-[25px] inline">Id:</strong> ${item.id} </p>
                     <p class="text-[20px] bg-slate-300 px-2 line-clamp-1"> <strong class="text-gray-600 text-[25px] inline">Title:</strong> ${item.title} </p>
                     <p class="text-[20px] px-2 line-clamp-1"> <strong class="text-gray-600 text-[25px] inline">Url:</strong> ${item.url} </p>
-                    <p class="text-[20px] bg-slate-300 px-2 line-clamp-3"> <strong class="text-gray-600 text-[25px]  inline">Body:</strong> ${item.thumbnailUrl} </p>
+                    
+                    <p class="text-[20px] bg-slate-300 px-2 line-clamp-3"> <strong class="text-gray-600 text-[25px] inline">Thumbnail:</strong> ${item.thumbnailUrl} </p>
+                    
                 </div>
                 
             </div>
